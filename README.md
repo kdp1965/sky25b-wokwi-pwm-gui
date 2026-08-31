@@ -16,6 +16,12 @@ Three parts:
 
 ## Web app
 
+![WokwiPWM Commander showing a capture of all four PWM channels](Wokwi-PWM-GUI.png)
+
+*Screenshot: capture of the four PWM outputs — PWM0–PWM2 at 100 Hz, with
+PWM1 and PWM2 phase-shifted 90° and 180° relative to PWM0, and PWM3 at
+50 Hz.*
+
 Open `web/index.html` in Chrome or Edge — double-clicking the file works
 (the board sources ship embedded in `web/board_src.js`). Serving it also
 works and always uses the live sources from `board/`:
