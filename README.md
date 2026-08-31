@@ -27,7 +27,7 @@ Open `web/index.html` in Chrome or Edge — double-clicking the file works
 works and always uses the live sources from `board/`:
 
 ```sh
-cd pwm-test
+cd sky25b-wokwi-pwm-gui
 python3 -m http.server 8000
 # open http://localhost:8000/web/
 ```
@@ -61,7 +61,7 @@ serial port. Web Serial needs Chrome or Edge on `http://localhost` or
 
 ```sh
 pip install mpremote
-cd pwm-test/board
+cd sky25b-wokwi-pwm-gui/board
 mpremote cp -r wokwi_wokwipwm :/examples/
 ```
 
@@ -96,7 +96,7 @@ w.configure({'clock_hz': 500, 'pwms': [[99, 50, 0], None, None, None]})
 ## Capture + plot from the host
 
 ```sh
-cd pwm-test/host
+cd sky25b-wokwi-pwm-gui/host
 pip install matplotlib          # optional, for plots
 ./capture_pwm.py                                    # demo config, 2 s
 ./capture_pwm.py --pwm0 99,50 --pwm1 99,50,25 --zoom 50
@@ -153,10 +153,18 @@ a channel unprogrammed (registers keep their previous values, via `skip`).
   PIO can go far faster if you later crank the project clock. Minimum
   sample rate is ~1.9 kHz (sys_clk/65536 divider limit).
 
-## Publishing the web app
+## Publishing the web app (GitHub Pages)
 
-The page is a single static file; to host it (e.g. GitHub Pages), publish
-the whole `pwm-test/` tree so the app can still fetch `board/wokwi_wokwipwm/*`
-for the auto-installer — Pages is `https`, which Web Serial accepts. Plotly
-loads from its CDN, so the page needs internet access (or vendor the
-`plotly-*.min.js` file next to `index.html` and update the `<script>` tag).
+GitHub Pages can serve the app live from this repo: on GitHub go to
+**Settings → Pages**, set Source to **Deploy from a branch**, pick
+`main` / `/ (root)`, and after a minute or two the app runs at
+
+    https://kdp1965.github.io/sky25b-wokwi-pwm-gui/web/
+
+Pages serves the whole repo tree, so the app still fetches
+`board/wokwi_wokwipwm/*` for the auto-installer, and Pages is `https`,
+which Web Serial accepts — **Connect board** works straight from the
+published page (Chrome/Edge). Plotly loads from its CDN, so the page needs
+internet access (or vendor the `plotly-*.min.js` file next to `index.html`
+and update the `<script>` tag). The repo must be public for Pages on a
+free GitHub account.
