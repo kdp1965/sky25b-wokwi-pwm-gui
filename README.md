@@ -19,6 +19,8 @@ open in Chrome or Edge, plug in the demoboard, and click **Connect board**.
 No install needed. (Requires GitHub Pages to be enabled for this repo; see
 [Publishing the web app](#publishing-the-web-app-github-pages).)
 
+NOTE!!  Be sure the ui_in switches on the demo board are in the OFF state (i.e. in the UP position).
+
 ## Web app
 
 ![WokwiPWM Commander showing a capture of all four PWM channels](Wokwi-PWM-GUI.png)
