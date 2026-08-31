@@ -14,6 +14,11 @@ Three parts:
 - `host/capture_pwm.py` — CLI alternative that (via `mpremote`) does the
   same and plots with matplotlib.
 
+**Try it live: <https://kdp1965.github.io/sky25b-wokwi-pwm-gui/web/>** —
+open in Chrome or Edge, plug in the demoboard, and click **Connect board**.
+No install needed. (Requires GitHub Pages to be enabled for this repo; see
+[Publishing the web app](#publishing-the-web-app-github-pages).)
+
 ## Web app
 
 ![WokwiPWM Commander showing a capture of all four PWM channels](Wokwi-PWM-GUI.png)
